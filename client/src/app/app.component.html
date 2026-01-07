@@ -1,0 +1,82 @@
+<div class="container">
+  <header>
+    <h1>🔗 URL Shortener</h1>
+    <p>Convert your long URLs into short, shareable links</p>
+  </header>
+
+  <div class="shortener-form">
+    <div class="input-group">
+      <input 
+        type="url" 
+        [(ngModel)]="longUrl" 
+        placeholder="Enter your long URL here..."
+        class="url-input"
+        (keyup.enter)="shortenUrl()"
+      />
+      <button (click)="shortenUrl()" [disabled]="isLoading" class="btn-primary">
+        {{ isLoading ? 'Shortening...' : 'Shorten URL' }}
+      </button>
+    </div>
+
+    <div class="examples-section">
+      <span class="examples-label">Try examples:</span>
+      <div class="example-buttons">
+        <button 
+          *ngFor="let example of exampleUrls" 
+          (click)="useExample(example.url)" 
+          class="btn-example"
+          [title]="example.url">
+          {{ example.label }}
+        </button>
+      </div>
+    </div>
+
+    <div class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <div class="result-box" *ngIf="generatedShortUrl">
+      <div class="result-content">
+        <label>Your short URL:</label>
+        <div class="short-url-display">
+          <input type="text" [value]="generatedShortUrl" readonly class="short-url-input" />
+          <button (click)="copyToClipboard(generatedShortUrl)" class="btn-copy">
+            📋 Copy
+          </button>
+        </div>
+      </div>
+      <button (click)="clearForm()" class="btn-clear">Clear</button>
+    </div>
+  </div>
+
+  <div class="urls-list" *ngIf="urls.length > 0">
+    <h2>Recent Short URLs</h2>
+    <div class="url-card" *ngFor="let url of urls">
+      <div class="url-info">
+        <div class="url-row">
+          <span class="label">Original:</span>
+          <a [href]="url.longUrl" target="_blank" class="long-url">{{ url.longUrl }}</a>
+        </div>
+        <div class="url-row">
+          <span class="label">Short:</span>
+          <a [href]="url.shortUrl" target="_blank" class="short-url">{{ url.shortUrl }}</a>
+          <button (click)="copyToClipboard(url.shortUrl)" class="btn-copy-small">📋</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  
+
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * * -->
+<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+
+
+<router-outlet />
